@@ -27,12 +27,8 @@ df_clean['Radar_Band'] = df_clean['Radar_Band'].map({'C':0,'X':1,'S':2,'L':3})
 #FEATURE ENGINEERING AND EXTRACTION :
 y = df_clean['Target_Class']
 scaler = StandardScaler()
-#np.random.seed(42)
 x = df_clean.drop(columns = ['Target_Class','Object_ID','Flight_Profile','Threat_Level'],errors='ignore')
-#noise_mask = np.random.rand(len(df_clean))<0.01
-#df_clean.loc[noise_mask,'Target_Class'] = np.random.choice(df_clean['Target_Class'].unique(),size=noise_mask.sum())
 x_train, x_test, y_train, y_test = train_test_split(x,y,test_size=0.33,random_state=42,stratify=y)
-#x = df_clean.drop(columns=['Target_Class','Object_ID'])
 cols = ['Speed_mps','Altitude_m','Climb_Rate_mps','Acceleration_mps2','Turn_Rate_degps','Radar_Cross_Section_m2','Radar_Return_Strength','Chaff_Flares_Detected','Infrared_Intensity','Heat_Signature','Stealth_Category','Radar_Band']
 x_train[cols] = scaler.fit_transform(x_train[cols])
 x_test[cols] = scaler.transform(x_test[cols])
@@ -45,7 +41,4 @@ print("X columns : ",x.columns)
 print(importance.sort_values(ascending=False))
 scores = cross_val_score(model,x_train,y_train,cv =5)
 import joblib
-
-# Model save karo
 joblib.dump(model, 'air_defence_detection.pkl')
-print("Model saved successfully!")
