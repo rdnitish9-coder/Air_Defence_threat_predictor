@@ -101,8 +101,7 @@ with st.form("threat_form"):
                     f"{col_name} (≥ 0)",
                     min_value=0.0,
                     value=0.0,
-                    key=f"inp_{col_name}",
-                    help="Yeh quantity physics/engineering ke hisaab se negative nahi ho sakti."
+                    key=f"inp_{col_name}"
                 )
             else:
                 current_col.number_input(
